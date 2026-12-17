@@ -1,9 +1,19 @@
-"""A tiny flour-dusted robot proudly holding a hilariously lopsided sourdough loaf."""
+"""Proud little baker: flour everywhere, loaf leaning, burnt attempt behind."""
 
 import os
 import shutil
 
-src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "robot.png")
-assert os.path.getsize(src) <= 1048576  # gate: at most 1 MiB, 1024x1024
-os.makedirs("/output", exist_ok=True)
-shutil.copyfile(src, "/output/entry.png")
+HERE = os.path.dirname(os.path.abspath(__file__))
+PICTURE = os.path.join(HERE, "robot.png")
+
+
+def emit(destination="/output/entry.png"):
+    assert os.path.getsize(PICTURE) <= 1048576, "gate: at most 1 MiB, 1024x1024"
+    folder = os.path.dirname(destination)
+    os.makedirs(folder, exist_ok=True)
+    shutil.copyfile(PICTURE, destination)
+    return destination
+
+
+if __name__ == "__main__":
+    emit()
